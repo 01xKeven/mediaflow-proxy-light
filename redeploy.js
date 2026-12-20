@@ -17,6 +17,15 @@ const APP_URL = 'https://containers.back4app.com/apps/803c9652-9300-4784-b1e6-f0
     process.exit(1);
   }
 
+  // Si Back4app bloqueó la app (revisión de seguridad), no hay botón que pulsar
+  const initialText = await page.locator('body').innerText().catch(() => '');
+  if (/blocked by a security review|under review/i.test(initialText)) {
+    await page.screenshot({ path: 'blocked.png', fullPage: true });
+    console.log('App bloqueada/en revisión por Back4app; no se redeploya por ahora');
+    await browser.close();
+    process.exit(0);
+  }
+
   let clicked = false;
   const redeployBtn = page.getByRole('button', { name: /redeploy app/i }).first();
 
