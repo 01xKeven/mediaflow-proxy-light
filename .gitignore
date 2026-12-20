@@ -24,3 +24,9 @@ config.toml
 
 # MkDocs build output
 site/
+
+# Back4app session + capturas de Playwright
+state.json
+*.png
+node_modules/
+package-lock.json
